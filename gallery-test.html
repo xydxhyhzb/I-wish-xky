@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相册功能测试</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .test-info {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .test-card {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🖼️ 相册功能测试</h1>
+        
+        <div class="test-info">
+            <h3>测试说明</h3>
+            <p>这个页面用于测试表白墙中的相册功能。点击下面的图片或视频应该会打开全屏相册浏览模式。</p>
+            <ul>
+                <li>点击图片 → 打开图片相册</li>
+                <li>点击视频 → 打开视频相册</li>
+                <li>使用左右箭头切换媒体</li>
+                <li>按ESC或点击背景关闭相册</li>
+            </ul>
+        </div>
+        
+        <div class="test-card">
+            <h3>测试表白卡片1 - 单张图片</h3>
+            <div class="confession-card love">
+                <div class="card-header">
+                    <div class="card-to">致：测试用户</div>
+                    <div class="card-type">💘</div>
+                </div>
+                <div class="card-content">这是一个包含单张图片的表白测试</div>
+                <div class="card-media media-clickable" onclick="testGallery('image', 0)" data-confession-id="test1" data-media-index="0">
+                    <img src="https://picsum.photos/seed/test1/600/400.jpg" alt="测试图片">
+                    <div class="media-overlay">
+                        <div class="media-icon">🔍</div>
+                    </div>
+                </div>
+                <div class="card-from">—— 测试用户</div>
+                <div class="card-time">2023-12-01 12:00:00</div>
+            </div>
+        </div>
+        
+        <div class="test-card">
+            <h3>测试表白卡片2 - 多张图片</h3>
+            <div class="confession-card friendship">
+                <div class="card-header">
+                    <div class="card-to">致：好友们</div>
+                    <div class="card-type">🤝</div>
+                </div>
+                <div class="card-content">这是一个包含多张图片的表白测试</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="card-media media-clickable" onclick="testGallery('image', 0)" data-confession-id="test2" data-media-index="0">
+                        <img src="https://picsum.photos/seed/test2a/300/300.jpg" alt="测试图片1">
+                        <div class="media-overlay">
+                            <div class="media-icon">🔍</div>
+                        </div>
+                    </div>
+                    <div class="card-media media-clickable" onclick="testGallery('image', 1)" data-confession-id="test2" data-media-index="1">
+                        <img src="https://picsum.photos/seed/test2b/300/300.jpg" alt="测试图片2">
+                        <div class="media-overlay">
+                            <div class="media-icon">🔍</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-from">—— 测试用户</div>
+                <div class="card-time">2023-12-01 12:30:00</div>
+            </div>
+        </div>
+        
+        <div class="test-card">
+            <h3>测试表白卡片3 - 视频</h3>
+            <div class="confession-card admiration">
+                <div class="card-header">
+                    <div class="card-to">致：偶像</div>
+                    <div class="card-type">🌟</div>
+                </div>
+                <div class="card-content">这是一个包含视频的表白测试</div>
+                <div class="card-media media-clickable" onclick="testGallery('video', 0)" data-confession-id="test3" data-media-index="0">
+                    <video src="https://samplelib.com/lib/preview/mp4/sample-5s.mp4" muted></video>
+                    <div class="media-overlay">
+                        <div class="media-icon">▶️</div>
+                    </div>
+                </div>
+                <div class="card-from">—— 测试用户</div>
+                <div class="card-time">2023-12-01 13:00:00</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟表白墙的相册功能
+        function testGallery(mediaType, mediaIndex) {
+            // 创建相册弹窗
+            const gallery = document.createElement('div');
+            gallery.id = 'media-gallery';
+            gallery.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 3000;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            `;
+            
+            // 创建内容容器
+            const container = document.createElement('div');
+            container.style.cssText = `
+                position: relative;
+                max-width: 90%;
+                max-height: 90%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            `;
+            
+            // 当前媒体
+            let mediaElement;
+            
+            if (mediaType === 'image') {
+                // 根据索引选择不同的测试图片
+                const testImages = [
+                    'https://picsum.photos/seed/gallery1/800/600.jpg',
+                    'https://picsum.photos/seed/gallery2/800/600.jpg'
+                ];
+                
+                mediaElement = document.createElement('img');
+                mediaElement.src = testImages[mediaIndex] || testImages[0];
+                mediaElement.style.cssText = `
+                    max-width: 100%;
+                    max-height: 80vh;
+                    object-fit: contain;
+                    border-radius: 8px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                `;
+            } else if (mediaType === 'video') {
+                mediaElement = document.createElement('video');
+                mediaElement.src = 'https://samplelib.com/lib/preview/mp4/sample-5s.mp4';
+                mediaElement.controls = true;
+                mediaElement.autoplay = true;
+                mediaElement.style.cssText = `
+                    max-width: 100%;
+                    max-height: 80vh;
+                    background: #000;
+                    border-radius: 8px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                `;
+            }
+            
+            // 文件信息
+            const fileInfo = document.createElement('div');
+            fileInfo.style.cssText = `
+                color: white;
+                text-align: center;
+                margin-top: 20px;
+                font-size: 16px;
+            `;
+            fileInfo.innerHTML = `
+                <div>测试${mediaType === 'image' ? '图片' : '视频'}</div>
+                <div style="font-size: 14px; opacity: 0.8; margin-top: 5px;">
+                    ${mediaIndex + 1} / 2
+                </div>
+            `;
+            
+            // 关闭按钮
+            const closeBtn = document.createElement('button');
+            closeBtn.innerHTML = '×';
+            closeBtn.style.cssText = `
+                position: absolute;
+                top: 20px;
+                right: 40px;
+                background: rgba(255, 255, 255, 0.2);
+                color: white;
+                border: none;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                font-size: 24px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.3s;
+            `;
+            closeBtn.onmouseover = () => closeBtn.style.background = 'rgba(255, 255, 255, 0.3)';
+            closeBtn.onmouseout = () => closeBtn.style.background = 'rgba(255, 255, 255, 0.2)';
+            
+            // 点击背景关闭
+            closeBtn.onclick = () => document.body.removeChild(gallery);
+            gallery.onclick = (e) => {
+                if (e.target === gallery) document.body.removeChild(gallery);
+            };
+            
+            // 组装元素
+            container.appendChild(mediaElement);
+            container.appendChild(fileInfo);
+            container.appendChild(closeBtn);
+            gallery.appendChild(container);
+            
+            document.body.appendChild(gallery);
+            
+            // 阻止媒体元素上的点击冒泡
+            mediaElement.onclick = (e) => e.stopPropagation();
+            
+            // ESC键关闭
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && document.getElementById('media-gallery')) {
+                    document.body.removeChild(gallery);
+                }
+            });
+        }
+        
+        // 页面加载完成提示
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('相册测试页面已加载');
+        });
+    </script>
+</body>
+</html>
